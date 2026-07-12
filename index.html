@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>記帳簿 MyAccount — 隱私權政策 / Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Noto Sans TC", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7; margin: 0; padding: 0;
+    color: #1a1a1a; background: #fafafa;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #16181c; }
+    a { color: #6ea8fe; }
+    .card { background: #1f2228 !important; border-color: #2c3038 !important; }
+    code { background: #2c3038 !important; }
+    th { background: #23262d !important; }
+    td, th { border-color: #2c3038 !important; }
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.top { padding: 28px 0 8px; border-bottom: 1px solid #e2e2e2; margin-bottom: 8px; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; }
+  .meta { color: #666; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) { .meta { color: #9aa4b2; } header.top { border-color: #2c3038; } }
+  nav.lang { margin: 16px 0 8px; font-size: .95rem; }
+  nav.lang a { margin-right: 14px; }
+  h2 { font-size: 1.25rem; margin-top: 2.2rem; padding-top: .4rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.6rem; }
+  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; padding: 4px 22px 18px; margin: 18px 0; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+  ul { padding-left: 1.3rem; }
+  li { margin: .3rem 0; }
+  footer { margin-top: 40px; font-size: .85rem; color: #888; text-align: center; }
+  .sep { height: 2px; background: linear-gradient(90deg,#d0d0d0,transparent); border: 0; margin: 44px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>記帳簿(MyAccount)— 隱私權政策 / Privacy Policy</h1>
+  <div class="meta">
+    App: <code>com.jason.myaccount</code> · 生效日 / Effective date: 2026-07-12<br>
+    開發者 / Developer: hicoy · 聯絡 / Contact: <a href="mailto:hicoy.hjc@gmail.com">hicoy.hjc@gmail.com</a>
+  </div>
+  <nav class="lang"><a href="#zh">中文（繁體）</a><a href="#en">English</a></nav>
+</header>
+
+<section id="zh" class="card">
+<h2>中文（繁體）</h2>
+
+<h3>摘要</h3>
+<p>記帳簿是一款<strong>單機、離線</strong>的個人記帳工具。你的記帳資料<strong>儲存在你自己的裝置上</strong>，我們沒有伺服器、沒有帳號，也不會把你的記帳內容上傳給我們或任何第三方。以下說明有哪些例外（Android 系統備份、你主動匯出、以及 Google ML Kit 的診斷資料）。</p>
+
+<h3>我們儲存哪些資料、存在哪裡</h3>
+<p>所有資料都存在你裝置上的 App 私有資料庫（<code>myaccount.db</code>，位於 App 私有內部儲存空間），包含：</p>
+<ul>
+  <li>每筆記錄的：類型（收入/支出）、金額、日期、備註、統一發票號碼、分類、建立時間。</li>
+  <li>掃描電子發票時，發票的<strong>品項明細（品名 × 數量 @ 單價）會存入該筆記錄的「備註」</strong>。</li>
+  <li>你自訂的分類名稱與外觀設定。</li>
+</ul>
+<p>我們<strong>不會</strong>建立帳號，<strong>不會</strong>要求登入，<strong>沒有</strong>任何伺服器會收到你的記帳資料。除非發生下列情形，資料不會離開你的裝置。</p>
+
+<h3>相機</h3>
+<ul>
+  <li>相機<strong>僅用於掃描電子發票的 QR code</strong>。</li>
+  <li>影像在裝置上<strong>即時處理</strong>（由裝置端的 Google ML Kit 條碼辨識完成），<strong>不會被儲存成照片、也不會上傳</strong>；辨識完成即丟棄。</li>
+  <li>我們只從 QR code 取出發票內容，不保留任何相機影像。</li>
+</ul>
+
+<h3>裝置端 AI 分類建議（Gemini Nano）</h3>
+<ul>
+  <li>掃描發票後，App 會用<strong>裝置端的 Google AICore / Gemini Nano</strong> 推論一個建議分類。</li>
+  <li>送入模型的內容僅為：賣方統一編號、發票品項（品名/數量/單價）、以及你既有的分類名稱。這些內容<strong>在你的裝置上處理，不會傳送到雲端或我們的伺服器</strong>。買方統一編號、發票號碼、金額、日期<strong>不會</strong>送入模型。</li>
+  <li>此功能只在裝置支援且模型可用時運作，失敗時自動改為手動選分類。</li>
+  <li><strong>揭露：</strong>提供此功能的 Google ML Kit GenAI / AICore 會蒐集其<strong>使用與診斷數據（metrics）並傳送給 Google</strong>（見下方「Google ML Kit 診斷資料」）。因此本 App 的目標受眾設定為 <strong>18 歲以上</strong>。</li>
+</ul>
+
+<h3>Google ML Kit 診斷資料</h3>
+<p>本 App 使用 Google ML Kit（條碼掃描與 GenAI）。ML Kit SDK 會為了診斷與用量分析，向 Google 傳送：裝置資訊（廠牌/型號/OS 版本/可用 ML 加速器）、App 資訊（套件名稱/版本）、效能數據（延遲、錯誤碼）、以及一組<strong>非用於辨識個人</strong>的安裝識別碼。傳輸以 HTTPS 加密。<strong>你的記帳內容、發票內容與相機影像不包含在內。</strong>這是由 Google 的 SDK 進行。</p>
+
+<h3>Android 系統備份（會上傳到你的 Google 雲端硬碟）</h3>
+<p>本 App 使用 Android 內建的 <strong>Auto Backup</strong>。若你的裝置已開啟 Android 備份，系統會將本 App 的資料（<strong>包含整個記帳資料庫：金額、發票號碼、含品項的備註等</strong>）<strong>加密備份到你自己的 Google 雲端硬碟</strong>，以便你換機時還原。</p>
+<ul>
+  <li>這份備份存放在<strong>你自己的 Google 帳戶</strong>中，受 Google 的條款與隱私權政策規範；<strong>我們（開發者）無法存取</strong>這份備份。</li>
+  <li>你可以在 Android「設定 → Google → 備份」中關閉此功能。</li>
+</ul>
+
+<h3>匯出與分享（由你主動觸發）</h3>
+<ul>
+  <li>你可以主動把資料匯出成 CSV 或 JSON 檔。</li>
+  <li>匯出檔的<strong>去向完全由你決定</strong>（存到你選的位置，或透過系統分享選單傳給你選的 App）。我們不會自動傳送，也不會決定接收方。</li>
+</ul>
+
+<h3>我們不做的事</h3>
+<ul>
+  <li><strong>沒有</strong>帳號、<strong>沒有</strong>登入、<strong>沒有</strong>我們的伺服器接收你的資料。</li>
+  <li><strong>沒有</strong>廣告、<strong>沒有</strong>第三方分析工具（無 Firebase Analytics / Crashlytics / Sentry 等）。</li>
+  <li><strong>不</strong>追蹤你、<strong>不</strong>販售或分享你的個人資料給第三方。</li>
+  <li><strong>不</strong>在系統記錄檔（logcat）寫入金額、發票號碼、統編等內容。</li>
+</ul>
+
+<h3>資料保存與刪除</h3>
+<ul>
+  <li>資料存於裝置，由你掌控。你可在 App 內刪除個別記錄。</li>
+  <li><strong>解除安裝 App 會移除裝置上的本地資料。</strong>若你曾開啟 Android 備份，雲端備份的移除依 Android 備份機制與你的 Google 帳戶設定而定。</li>
+  <li>你自行匯出的檔案由你自行保管與刪除。</li>
+</ul>
+
+<h3>兒童 / 年齡</h3>
+<p>本 App 目標受眾為 <strong>18 歲以上</strong>（因裝置端 GenAI 功能之條款要求）。</p>
+
+<h3>政策變更</h3>
+<p>本政策若有更新，我們會修改本頁內容並更新上方生效日。</p>
+
+<h3>聯絡</h3>
+<p><a href="mailto:hicoy.hjc@gmail.com">hicoy.hjc@gmail.com</a></p>
+</section>
+
+<hr class="sep">
+
+<section id="en" class="card">
+<h2>English</h2>
+
+<h3>Summary</h3>
+<p>MyAccount (記帳簿) is a <strong>local, offline</strong> personal bookkeeping app. Your records are <strong>stored on your own device</strong>. We have no servers and no accounts, and we do not upload your bookkeeping content to us or to any third party. The exceptions below (Android system backup, data you export yourself, and Google ML Kit diagnostics) are the only ways data can leave your device.</p>
+
+<h3>What we store, and where</h3>
+<p>Everything is stored in the app's private database (<code>myaccount.db</code>, in app-private internal storage) on your device:</p>
+<ul>
+  <li>Per record: type (income/expense), amount, date, note, e-invoice number, category, creation time.</li>
+  <li>When you scan an e-invoice, the <strong>line-item details (name × quantity @ unit price) are saved into that record's note</strong>.</li>
+  <li>Your custom category names and appearance settings.</li>
+</ul>
+<p>There is <strong>no account</strong>, <strong>no sign-in</strong>, and <strong>no server</strong> that receives your bookkeeping data. Data does not leave your device except as described below.</p>
+
+<h3>Camera</h3>
+<ul>
+  <li>The camera is used <strong>only to scan e-invoice QR codes</strong>.</li>
+  <li>Frames are processed <strong>on-device in real time</strong> by Google ML Kit barcode scanning; <strong>no photo is saved and nothing is uploaded</strong> — frames are discarded after recognition.</li>
+  <li>We extract only the invoice content from the QR code and keep no camera imagery.</li>
+</ul>
+
+<h3>On-device AI category suggestion (Gemini Nano)</h3>
+<ul>
+  <li>After a scan, the app uses <strong>on-device Google AICore / Gemini Nano</strong> to suggest a category.</li>
+  <li>The only content given to the model is: the seller's business tax ID, the invoice line items (name/qty/unit price), and your existing category names. This content <strong>is processed on your device and is not sent to the cloud or to any server of ours</strong>. The buyer tax ID, invoice number, amount, and date are <strong>not</strong> sent to the model.</li>
+  <li>It runs only when the device supports it and the model is available; on any failure it falls back to manual category selection.</li>
+  <li><strong>Disclosure:</strong> the Google ML Kit GenAI / AICore feature that powers this collects <strong>usage and diagnostic metrics and sends them to Google</strong> (see "Google ML Kit diagnostics"). For this reason the app's target audience is set to <strong>18+</strong>.</li>
+</ul>
+
+<h3>Google ML Kit diagnostics</h3>
+<p>This app uses Google ML Kit (barcode scanning and GenAI). For diagnostics and usage analytics, the ML Kit SDK sends the following to Google: device information (make/model/OS version/available ML accelerators), app information (package name/version), performance data (latency, error codes), and a per-installation identifier <strong>not intended to identify you</strong>. Transmitted over HTTPS. <strong>Your bookkeeping content, invoice content, and camera images are not included.</strong> This is performed by Google's SDK.</p>
+
+<h3>Android system backup (uploaded to your own Google Drive)</h3>
+<p>The app uses Android's built-in <strong>Auto Backup</strong>. If Android Backup is enabled on your device, the system <strong>encrypts and backs up the app's data — including the entire bookkeeping database (amounts, invoice numbers, notes with item details, etc.) — to your own Google Drive</strong> so you can restore it on a new device.</p>
+<ul>
+  <li>This backup lives in <strong>your own Google account</strong>, governed by Google's terms and privacy policy; <strong>we (the developer) cannot access it</strong>.</li>
+  <li>You can turn this off under Android <strong>Settings → Google → Backup</strong>.</li>
+</ul>
+
+<h3>Export and share (initiated by you)</h3>
+<ul>
+  <li>You can export your data to a CSV or JSON file.</li>
+  <li><strong>Where the export goes is entirely your choice</strong> (a location you pick, or an app you pick from the system share sheet). We do not send it automatically and do not choose the recipient.</li>
+</ul>
+
+<h3>What we do not do</h3>
+<ul>
+  <li><strong>No</strong> accounts, <strong>no</strong> sign-in, <strong>no</strong> server of ours receives your data.</li>
+  <li><strong>No</strong> ads and <strong>no</strong> third-party analytics (no Firebase Analytics / Crashlytics / Sentry, etc.).</li>
+  <li>We do <strong>not</strong> track you and do <strong>not</strong> sell or share your personal data with third parties.</li>
+  <li>We do <strong>not</strong> write amounts, invoice numbers, or tax IDs to system logs (logcat).</li>
+</ul>
+
+<h3>Retention and deletion</h3>
+<ul>
+  <li>Data lives on your device under your control. You can delete individual records in the app.</li>
+  <li><strong>Uninstalling the app removes the local data on your device.</strong> If you enabled Android Backup, removal of the cloud backup follows Android's backup mechanism and your Google account settings.</li>
+  <li>Files you export yourself are yours to keep or delete.</li>
+</ul>
+
+<h3>Children / age</h3>
+<p>The app's target audience is <strong>18+</strong> (a requirement of the on-device GenAI feature's terms).</p>
+
+<h3>Changes to this policy</h3>
+<p>If we update this policy, we will revise this page and update the effective date above.</p>
+
+<h3>Contact</h3>
+<p><a href="mailto:hicoy.hjc@gmail.com">hicoy.hjc@gmail.com</a></p>
+</section>
+
+<footer>記帳簿 MyAccount · com.jason.myaccount · Privacy Policy</footer>
+
+</div>
+</body>
+</html>
